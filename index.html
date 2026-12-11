@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Человек или цифровой сотрудник — HyperPartner</title>
+<meta name="description" content="Интерактивное сравнение: специалист и цифровой сотрудник одновременно проверяют один документ. Цифровой сотрудник получает документ только после деперсонализации данных.">
+<meta property="og:title" content="Человек или цифровой сотрудник — HyperPartner">
+<meta property="og:description" content="Счёт на оплату, заказ из письма в 1С, акт сверки, договор поставки, сертификат соответствия. Цифровой сотрудник получает документ только после деперсонализации данных.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#16302B">
+<link rel="icon" type="image/png" href="favicon.png">
+<script>
+(function () {
+  /* v24: the entrance — the rules of the game first, then the action (the customer, 04.12: «правила игры, чтобы мне были
+     подсвечены ещё до введения меня в экшен»). Three variants for the customer to choose: ?intro=a (the default) | b | c,
+     ?intro=off — none. The class is set before the first paint, so the scene never flashes before the script hides it.
+     Never on still pictures (static=1), deep links to a state, a page opened at an anchor, or with reduced motion */
+  var s = location.search, m = s.match(/[?&]intro=(a|b|c|off)\b/), v = m ? m[1] : 'a';
+  if (v !== 'off' && !/[?&](static=1|state=)/.test(s) && !location.hash && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    document.documentElement.classList.add('intro', 'intro-' + v);
+  /* preload of the two font files; skipped on file:// where a CORS preload is always refused (local preview only) */
+  if (location.protocol === 'file:') return;
+  ['fonts/plexsans-400-cyrillic.woff2', 'fonts/plexsans-600-cyrillic.woff2'].forEach(function (h) {
+    var l = document.createElement('link');
+    l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.href = h; l.crossOrigin = 'anonymous';
+    document.head.appendChild(l);
+  });
+})();
+</script>
+<link rel="stylesheet" href="plex.css?v=1211-v24e">
+<link rel="stylesheet" href="onec.css?v=1211-v24e">
+<link rel="stylesheet" href="forms.css?v=1211-v24e">
+<link rel="stylesheet" href="module.css?v=1211-v24e">
+<link rel="stylesheet" href="phone.css?v=1211-v24e">
+<link rel="stylesheet" href="sections.css?v=1211-v24e">
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="https://hyperpartner.ru/"><img src="logo/hyperpartner-logo-on-dark.svg" alt="HyperPartner" width="2481" height="199"></a>
+    <!-- v21: the two sections under the scene, on a desktop only (sections.css) -->
+    <nav class="hdr-nav" aria-label="Разделы"><a href="#how">Как это устроено</a><a href="#sources">С&nbsp;чем сверяет</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- v15: one line over the scene — the scene itself is the first screen (the eyebrow and the subtitle said what the folders
+       and the plate on the sheet already show). v23: the line is a large lead-in in two lines (the customer, 03.12: «эту фразу
+       сделал бы сильно больше… объясняющая человеку сразу после перехода по ссылке — что он сейчас увидит ниже») -->
+  <div class="hero">
+    <!-- v24: every word is a box of its own (.w), so the entrance shows them one by one; data-o — the order of appearance
+         (the mark comes with «цифровой», the colon with «сотрудник»). The colon is inside the brand now: it never parts from it -->
+    <h1 id="heroH"><span class="ln"><span class="w" data-o="0">Человек</span> <span class="w" data-o="1">или</span> <span class="h-brand"><span class="w" data-o="2"><img class="h-mark" src="logo/hyperpartner-mark-on-light.svg" alt="" width="206" height="199"></span><span class="h-logo"><span class="w" data-o="2">цифровой</span> <span class="w" data-o="3">сотрудник</span></span><span class="w" data-o="3">:</span></span></span> <span class="ln"><span class="w" data-o="4">кто</span> <span class="w h-fast" data-o="5">быстрее</span> <span class="w" data-o="6">справится</span> <span class="w" data-o="7">с&nbsp;документом?</span></span></h1>
+  </div>
+
+  <div class="demo" id="demo">
+    <!-- a department and its document: five folders, the open one is dark (v3) -->
+    <div class="seg-wrap" id="segWrap"><div class="seg" id="tabs" role="tablist" aria-label="Отдел и документ"></div></div>
+
+    <!-- the scene: one pedestal; the race on top, the path of the document under it, the document on the left, the robot's work on the right — every place is fixed -->
+    <!-- the one panel of the tab list: the script names it by the chosen tab (aria-labelledby) -->
+    <section class="scene" id="scene" role="tabpanel" aria-labelledby="tab0" tabindex="0" data-phase="idle">
+      <!-- the path of the document: it arrives, its personal data are depersonalised, and only then the digital employee gets it -->
+      <ol class="flow" id="flow" aria-label="Путь документа">
+        <li data-s="1"><i></i><span>Входящий документ</span></li>
+        <li data-s="2"><i></i><span>Деперсонализация данных</span><small></small></li>
+        <li data-s="3"><i></i><span>Цифровой сотрудник</span></li>
+      </ol>
+
+      <div class="race" id="race">
+        <div class="lane hum" id="laneH">
+          <i class="av"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="currentColor"/><path d="M4.5 20.5c.8-4 3.9-6.3 7.5-6.3s6.7 2.3 7.5 6.3" fill="currentColor"/></svg></i>
+          <p class="who"><b id="hN">Бухгалтер</b><span id="hS"></span></p>
+          <b class="tm" id="hT"></b>
+          <!-- v24: while the person's time is fast-forwarded to its end, a sign over his clock says so (module.js humFF) -->
+          <i class="ff" id="hF" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M1.5 3.2v9.6L7.6 8zM8.2 3.2v9.6L14.3 8z" fill="currentColor"/></svg><span id="hFT"></span></i>
+          <i class="tr"><i id="hB"></i></i>
+        </div>
+        <div class="lane bot" id="laneB">
+          <i class="av"><img src="logo/hyperpartner-mark-on-dark.svg" alt="" width="206" height="199"></i>
+          <p class="who"><b>Цифровой сотрудник</b><span id="bS" aria-live="polite"></span></p>
+          <b class="tm" id="bT"></b>
+          <i class="tr"><i id="bB"></i></i>
+          <button type="button" class="again" id="again" aria-label="Повторить разбор" title="Повторить"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 10a5.5 5.5 0 1 1-1.7-4M14.2 3v3.2H11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Повторить</span></button>
+        </div>
+      </div>
+
+      <div class="stage" id="stage">
+        <div class="col-doc" id="colDoc">
+          <div class="sheet-scroll" id="sheetScroll">
+            <div class="sheetbox" id="sheetBox">
+              <div class="sheet" id="sheet">
+                <div class="doc" id="doc"></div>
+                <i class="beam" id="beam" aria-hidden="true"></i>
+              </div>
+              <!-- the line on the sheet while its personal data are being covered: names the process, blinks, then says it is done -->
+              <div class="hud" id="hud" aria-hidden="true">
+                <i class="hud-i"><svg class="lk" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="ok" viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-9.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
+                <p><b id="hudT"></b><span id="hudS"></span></p>
+              </div>
+              <!-- the person works on the sheet itself: his named cursor reads it slowly -->
+              <i class="sel" id="sel" aria-hidden="true"></i>
+              <div class="cur" id="cur" aria-hidden="true"><svg viewBox="0 0 22 26"><path d="M3 2.5v18.2l4.9-4.5 3.2 7.3 3.3-1.5-3.2-7.1h6.6z" fill="#1E1D1A" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><b id="curT"></b><i class="cpy"><svg viewBox="0 0 20 20"><rect x="6.5" y="6.5" width="9" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 12.5V5.5a2 2 0 0 1 2-2h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></i></div>
+            </div>
+          </div>
+        </div>
+        <!-- the robot's work: one forest card for every document — the checks, the 1C order for the mail, the result -->
+        <aside class="engine" id="engine">
+          <!-- a phone: the card is a sheet over the document; its handle names the step and lets the whole document be seen -->
+          <button type="button" class="e-peek" id="ePeek" aria-expanded="true"><b id="ePeekT"></b><span class="a">Весь документ</span><span class="b">К&nbsp;проверке</span></button>
+          <!-- a desktop: the card is no taller than the window of the sheet; what does not fit is scrolled inside by the script
+               (the wrapper scrolls, so the thin inner line of the card stays in place). A phone: display:contents -->
+          <div class="e-in" id="eIn">
+            <p class="e-acc" id="eAcc"></p>
+            <p class="sr" id="eSt" aria-live="polite"></p>
+            <ul class="log" id="log"></ul>
+            <div class="onec-box" id="onecBox"><div class="onec" id="onec"></div></div>
+            <div class="res" id="res"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <!-- v21: three blocks under the scene, carried over from v20 (sections.css, sections.js). No line over a heading and no label
+       over a card's name: the owner calls those «под-под-заголовки» -->
+  <!-- ============ what happens in these seconds ============ -->
+  <section class="sx sx-how" id="how" aria-labelledby="howH">
+    <h2 class="sx-h rv" id="howH">Что происходит за&nbsp;эти секунды</h2>
+    <!-- v23: three contour drawings of one hand instead of the dotted scenes (sections.css «the drawings»). The same sheet in all
+         three — 96×124 with a folded corner, a second sheet behind it, standing over three rings; one line 1.6 px with round
+         ends. Nothing is filled but the three dark tapes of the first drawing and the plate under the found line of the third.
+         Where one line passes in front of another, the one behind is cut by a mask (a gap, as a pen would leave), not covered
+         by a fill. Every drawn path has pathLength="1": the stroke is drawn in by its dash once the card is seen. The texts of
+         the cards are the owner's, 03.12, word for word -->
+    <div class="steps">
+      <article class="step rv" style="--i:0">
+        <h3>Деперсонализация данных</h3>
+        <svg class="ill" viewBox="0 0 340 190" aria-hidden="true" focusable="false">
+          <defs>
+            <mask id="illA1" maskUnits="userSpaceOnUse" x="-20" y="-20" width="380" height="230"><rect x="-20" y="-20" width="380" height="230" fill="#fff"/><circle cx="204" cy="140" r="27" fill="#000"/></mask>
+            <mask id="illA2" maskUnits="userSpaceOnUse" x="-20" y="-20" width="380" height="230"><rect x="-20" y="-20" width="380" height="230" fill="#fff"/><circle cx="204" cy="140" r="27" fill="#000"/><path transform="translate(110 22)" d="M8,0 H78 L96,18 V116 Q96,124 88,124 H8 Q0,124 0,116 V8 Q0,0 8,0 Z" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round"/></mask>
+            <!-- v24: the gloss that passes over a tape is cut by the three tapes; a soft light band, transparent at both ends -->
+            <clipPath id="illAc"><path d="M33,30 H77 Q80,30 80,33 V39 Q80,42 77,42 H33 Q30,42 30,39 V33 Q30,30 33,30 Z M39,58 H75 Q78,58 78,61 V67 Q78,70 75,70 H39 Q36,70 36,67 V61 Q36,58 39,58 Z M31,97 H65 Q68,97 68,100 V110 Q68,113 65,113 H31 Q28,113 28,110 V100 Q28,97 31,97 Z"/></clipPath>
+            <linearGradient id="illAg"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#E4FFF7" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          </defs>
+          <g class="art">
+            <!-- v24 (TASK-UI-V24-B п. A): .lv — the parts of the endless cycle after the drawing (sections.css «the drawings live»):
+                 a wave from the inner ring, a satellite on each of two rings (the three standing dots, .sat, give way to them) -->
+            <g style="--o:0" mask="url(#illA1)">
+              <path class="t" pathLength="1" d="M74,172 A84,11 0 1 0 242,172 A84,11 0 1 0 74,172"/>
+              <path class="s" pathLength="1" d="M98,172 A60,7.8 0 1 0 218,172 A60,7.8 0 1 0 98,172"/>
+              <path pathLength="1" d="M122,172 A36,4.7 0 1 0 194,172 A36,4.7 0 1 0 122,172"/>
+              <path class="sat" pathLength="1" d="M77,175.8 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0 M235.4,168.2 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M186.4,178.8 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0"/>
+              <path class="lv wave" d="M122,172 A36,4.7 0 1 0 194,172 A36,4.7 0 1 0 122,172"/>
+              <path class="lv orb" pathLength="1" d="M74,172 A84,11 0 1 0 242,172 A84,11 0 1 0 74,172"/>
+              <path class="lv orb o2" pathLength="1" d="M98,172 A60,7.8 0 1 0 218,172 A60,7.8 0 1 0 98,172"/>
+            </g>
+            <g class="lev">
+            <g style="--o:0" mask="url(#illA2)"><path class="s" pathLength="1" transform="translate(110 22)" d="M17,-9 H97 Q105,-9 105,-1 V107 Q105,115 97,115 H17 Q9,115 9,107 V-1 Q9,-9 17,-9 Z"/></g>
+            <g style="--o:1" mask="url(#illA1)"><g transform="translate(110 22)">
+              <path pathLength="1" d="M8,0 H78 L96,18 V116 Q96,124 88,124 H8 Q0,124 0,116 V8 Q0,0 8,0 Z"/>
+              <path pathLength="1" d="M78,0 V10 Q78,18 86,18 H96"/>
+            </g></g>
+            <g style="--o:2" transform="translate(110 22)">
+              <path pathLength="1" d="M14,22 H52"/>
+              <path class="s" pathLength="1" d="M14,36 H26"/><path pathLength="1" d="M34,36 H76"/>
+              <path class="s" pathLength="1" d="M14,50 H48"/><path pathLength="1" d="M54,50 H80"/>
+              <path class="s" pathLength="1" d="M14,64 H32"/><path pathLength="1" d="M40,64 H74"/>
+              <path class="s" pathLength="1" d="M14,78 H44"/><path pathLength="1" d="M50,78 H80"/>
+              <path class="s" pathLength="1" d="M14,92 H38"/><path pathLength="1" d="M44,92 H62"/>
+              <path class="s" pathLength="1" d="M14,106 H24"/><path pathLength="1" d="M32,108 C35,100 40,100 40,105 C40,110 45,108 47,103 C49,99 51,104 53,106 C55,108 58,103 62,103"/>
+            </g>
+            <!-- the name, the phone and the signature go under dark tapes after their lines are written -->
+            <g style="--o:3" transform="translate(110 22)">
+              <path class="f tape" d="M33,30 H77 Q80,30 80,33 V39 Q80,42 77,42 H33 Q30,42 30,39 V33 Q30,30 33,30 Z"/>
+              <path class="f tape" d="M39,58 H75 Q78,58 78,61 V67 Q78,70 75,70 H39 Q36,70 36,67 V61 Q36,58 39,58 Z"/>
+              <path class="f tape" d="M31,97 H65 Q68,97 68,100 V110 Q68,113 65,113 H31 Q28,113 28,110 V100 Q28,97 31,97 Z"/>
+              <!-- v24: one after another the tapes are closed again — a gloss runs over each from left to right -->
+              <g clip-path="url(#illAc)">
+                <path class="lv gl" style="--k:0" d="M19,30 h12 l-4,12 h-12 z"/>
+                <path class="lv gl" style="--k:1" d="M25,58 h12 l-4,12 h-12 z"/>
+                <path class="lv gl" style="--k:2" d="M17,97 h12 l-5,16 h-12 z"/>
+              </g>
+            </g>
+            <g style="--o:4">
+              <path pathLength="1" d="M182,140 A22,22 0 1 0 226,140 A22,22 0 1 0 182,140"/>
+              <path class="t" pathLength="1" d="M180.6,126.5 A27,27 0 0 1 217.5,116.6"/>
+              <path pathLength="1" d="M197.5,138 H210.5 Q213,138 213,140.5 V148.5 Q213,151 210.5,151 H197.5 Q195,151 195,148.5 V140.5 Q195,138 197.5,138 Z"/>
+              <path pathLength="1" d="M198.5,138 V134 A5.5,5.5 0 0 1 209.5,134 V138"/>
+              <path pathLength="1" d="M204,142.5 V146.5"/>
+            </g>
+            <!-- v24: the lock answers when the last tape is closed: a ring leaves it and fades -->
+            <path class="lv ring" d="M182,140 A22,22 0 1 0 226,140 A22,22 0 1 0 182,140"/>
+            <g style="--o:3">
+              <path class="t" pathLength="1" d="M66,52 V60 M62,56 H70"/>
+              <path class="t" pathLength="1" d="M270,62 V68 M267,65 H273"/>
+              <path class="s" pathLength="1" d="M256,108 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0"/>
+              <path class="s" pathLength="1" d="M82,118 a1.4,1.4 0 1 0 2.8,0 a1.4,1.4 0 1 0 -2.8,0"/>
+            </g>
+          </g>
+          </g>
+        </svg>
+        <p><span class="st-a">ФИО, контакты и&nbsp;подписи маскируются ещё до&nbsp;анализа.</span> <span class="st-b">Система видит реквизиты компании и&nbsp;цифры, <b>но&nbsp;не&nbsp;людей.</b></span></p>
+      </article>
+      <article class="step rv" style="--i:1">
+        <h3>Сверка с&nbsp;источниками</h3>
+        <svg class="ill" viewBox="0 0 340 190" aria-hidden="true" focusable="false">
+          <defs>
+            <!-- the sheet is cut where the three lines leave it; the sheet behind is cut by the front one too -->
+            <mask id="illB1" maskUnits="userSpaceOnUse" x="-20" y="-20" width="380" height="230"><rect x="-20" y="-20" width="380" height="230" fill="#fff"/><path d="M118,74 C170,74 182,40 227,40 M112,88 C160,88 186,95 227,95 M118,102 C170,102 182,150 227,150" fill="none" stroke="#000" stroke-width="8"/></mask>
+            <mask id="illB2" maskUnits="userSpaceOnUse" x="-20" y="-20" width="380" height="230"><rect x="-20" y="-20" width="380" height="230" fill="#fff"/><path d="M118,74 C170,74 182,40 227,40 M112,88 C160,88 186,95 227,95 M118,102 C170,102 182,150 227,150" fill="none" stroke="#000" stroke-width="8"/><path transform="translate(34 24)" d="M8,0 H78 L96,18 V116 Q96,124 88,124 H8 Q0,124 0,116 V8 Q0,0 8,0 Z" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round"/></mask>
+            <mask id="illB3" maskUnits="userSpaceOnUse" x="-20" y="-20" width="380" height="230"><rect x="-20" y="-20" width="380" height="230" fill="#fff"/><circle cx="283" cy="103" r="7.5" fill="#000"/></mask>
+          </defs>
+          <g class="art">
+            <g style="--o:0">
+              <path class="t" pathLength="1" d="M-2,172 A84,11 0 1 0 166,172 A84,11 0 1 0 -2,172"/>
+              <path class="s" pathLength="1" d="M22,172 A60,7.8 0 1 0 142,172 A60,7.8 0 1 0 22,172"/>
+              <path pathLength="1" d="M46,172 A36,4.7 0 1 0 118,172 A36,4.7 0 1 0 46,172"/>
+              <path class="sat" pathLength="1" d="M1,175.8 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0 M159.4,168.2 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M110.4,178.8 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0"/>
+              <path class="lv wave" d="M46,172 A36,4.7 0 1 0 118,172 A36,4.7 0 1 0 46,172"/>
+              <path class="lv orb" pathLength="1" d="M-2,172 A84,11 0 1 0 166,172 A84,11 0 1 0 -2,172"/>
+              <path class="lv orb o2" pathLength="1" d="M22,172 A60,7.8 0 1 0 142,172 A60,7.8 0 1 0 22,172"/>
+            </g>
+            <g class="lev">
+            <g style="--o:0" mask="url(#illB2)"><path class="s" pathLength="1" transform="translate(34 24)" d="M17,-9 H97 Q105,-9 105,-1 V107 Q105,115 97,115 H17 Q9,115 9,107 V-1 Q9,-9 17,-9 Z"/></g>
+            <g style="--o:1" mask="url(#illB1)"><g transform="translate(34 24)">
+              <path pathLength="1" d="M8,0 H78 L96,18 V116 Q96,124 88,124 H8 Q0,124 0,116 V8 Q0,0 8,0 Z"/>
+              <path pathLength="1" d="M78,0 V10 Q78,18 86,18 H96"/>
+            </g></g>
+            <g style="--o:2" transform="translate(34 24)">
+              <path pathLength="1" d="M14,22 H52"/>
+              <path class="s" pathLength="1" d="M14,36 H26"/><path class="s" pathLength="1" d="M34,36 H76"/>
+              <path class="s" pathLength="1" d="M14,50 H48"/><path pathLength="1" d="M54,50 H80"/>
+              <path class="s" pathLength="1" d="M14,64 H32"/><path pathLength="1" d="M40,64 H74"/>
+              <path class="s" pathLength="1" d="M14,78 H44"/><path pathLength="1" d="M50,78 H80"/>
+              <path class="s" pathLength="1" d="M14,92 H38"/><path class="s" pathLength="1" d="M44,92 H62"/>
+              <path class="s" pathLength="1" d="M14,106 H24"/><path class="s" pathLength="1" d="M32,106 H58"/>
+            </g>
+            <!-- three lines go to their sources. v24: the running dashes of the middle one are gone (they jerked, TASK-UI-V24-B
+                 п. A) — a light dot runs along each line in turn and the tick of its source flashes when it comes -->
+            <g style="--o:3">
+              <path pathLength="1" d="M118,74 C170,74 182,40 227,40"/>
+              <path pathLength="1" d="M112,88 C160,88 186,95 227,95"/>
+              <path pathLength="1" d="M118,102 C170,102 182,150 227,150"/>
+            </g>
+            <g>
+              <path class="lv dot" style="--k:0" pathLength="1" d="M118,74 C170,74 182,40 227,40"/>
+              <path class="lv dot" style="--k:1" pathLength="1" d="M112,88 C160,88 186,95 227,95"/>
+              <path class="lv dot" style="--k:2" pathLength="1" d="M118,102 C170,102 182,150 227,150"/>
+              <path class="lv fd" style="--k:0" d="M229,40 A7,7 0 1 0 243,40 A7,7 0 1 0 229,40"/>
+              <path class="lv fd" style="--k:1" d="M229,95 A7,7 0 1 0 243,95 A7,7 0 1 0 229,95"/>
+              <path class="lv fd" style="--k:2" d="M229,150 A7,7 0 1 0 243,150 A7,7 0 1 0 229,150"/>
+              <path class="lv fl" style="--k:0" d="M229,40 A7,7 0 1 0 243,40 A7,7 0 1 0 229,40"/>
+              <path class="lv fl" style="--k:1" d="M229,95 A7,7 0 1 0 243,95 A7,7 0 1 0 229,95"/>
+              <path class="lv fl" style="--k:2" d="M229,150 A7,7 0 1 0 243,150 A7,7 0 1 0 229,150"/>
+            </g>
+            <g style="--o:4">
+              <path pathLength="1" d="M229,40 A7,7 0 1 0 243,40 A7,7 0 1 0 229,40 M232.8,40.3 L235.2,42.8 L239.4,37.6"/>
+              <path pathLength="1" d="M229,95 A7,7 0 1 0 243,95 A7,7 0 1 0 229,95 M232.8,95.3 L235.2,97.8 L239.4,92.6"/>
+              <path pathLength="1" d="M229,150 A7,7 0 1 0 243,150 A7,7 0 1 0 229,150 M232.8,150.3 L235.2,152.8 L239.4,147.6"/>
+            </g>
+            <g style="--o:3">
+              <path class="s" pathLength="1" d="M254,40 A22,22 0 1 0 298,40 A22,22 0 1 0 254,40"/>
+              <path class="s" pathLength="1" d="M254,95 A22,22 0 1 0 298,95 A22,22 0 1 0 254,95"/>
+              <path class="s" pathLength="1" d="M254,150 A22,22 0 1 0 298,150 A22,22 0 1 0 254,150"/>
+            </g>
+            <!-- the sources: the accounting system (a database), a register (a list with a round seal), the rules (a book) -->
+            <g style="--o:4">
+              <path pathLength="1" d="M266,32 A10,3.5 0 1 1 286,32 A10,3.5 0 1 1 266,32"/>
+              <path pathLength="1" d="M266,32 V48 A10,3.5 0 0 0 286,48 V32"/>
+              <path pathLength="1" d="M266,40 A10,3.5 0 0 0 286,40"/>
+              <g mask="url(#illB3)"><path pathLength="1" d="M270,84 H282 Q284,84 284,86 V104 Q284,106 282,106 H270 Q268,106 268,104 V86 Q268,84 270,84 Z"/>
+              <path class="s" pathLength="1" d="M271.5,89.5 H280.5 M271.5,94 H278 M271.5,98.5 H275"/></g>
+              <path pathLength="1" d="M278,103 A5,5 0 1 0 288,103 A5,5 0 1 0 278,103"/>
+              <path class="s" pathLength="1" d="M280.6,103 A2.4,2.4 0 1 0 285.4,103 A2.4,2.4 0 1 0 280.6,103"/>
+              <path pathLength="1" d="M276,145 Q270,141 264,142 V158 Q270,157 276,160 Q282,157 288,158 V142 Q282,141 276,145 Z"/>
+              <path pathLength="1" d="M276,145 V160"/>
+              <path class="s" pathLength="1" d="M267.5,146.5 Q270,146 273,147.5 M267.5,151 Q270,150.5 273,152 M279,147.5 Q282,146 284.5,146.5 M279,152 Q282,150.5 284.5,151"/>
+            </g>
+            <g style="--o:3">
+              <path class="t" pathLength="1" d="M196,16 V22 M193,19 H199"/>
+              <path class="s" pathLength="1" d="M196,170 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0"/>
+              <path class="t" pathLength="1" d="M322,120 V126 M319,123 H325"/>
+            </g>
+          </g>
+          </g>
+        </svg>
+        <p><span class="st-a">Суммы, номенклатура и&nbsp;статусы сверяются с&nbsp;1С, регламентами и&nbsp;реестрами.</span> <span class="st-b">По&nbsp;каждому пункту сразу видно, <b>откуда взяты данные.</b></span></p>
+      </article>
+      <article class="step rv" style="--i:2">
+        <h3>Человек в&nbsp;цикле</h3>
+        <svg class="ill" viewBox="0 0 340 190" aria-hidden="true" focusable="false">
+          <defs>
+            <mask id="illC1" maskUnits="userSpaceOnUse" x="-20" y="-20" width="380" height="230"><rect x="-20" y="-20" width="380" height="230" fill="#fff"/><circle cx="130" cy="88" r="15" fill="#000"/></mask>
+            <mask id="illC2" maskUnits="userSpaceOnUse" x="-20" y="-20" width="380" height="230"><rect x="-20" y="-20" width="380" height="230" fill="#fff"/><circle cx="130" cy="88" r="15" fill="#000"/><path d="M145,88 C170,88 176,100 196,100" fill="none" stroke="#000" stroke-width="8"/><path transform="translate(34 24)" d="M8,0 H78 L96,18 V116 Q96,124 88,124 H8 Q0,124 0,116 V8 Q0,0 8,0 Z" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round"/></mask>
+            <mask id="illC3" maskUnits="userSpaceOnUse" x="-20" y="-20" width="380" height="230"><rect x="-20" y="-20" width="380" height="230" fill="#fff"/><circle cx="312" cy="134" r="19" fill="#000"/></mask>
+            <mask id="illC4" maskUnits="userSpaceOnUse" x="-20" y="-20" width="380" height="230"><rect x="-20" y="-20" width="380" height="230" fill="#fff"/><circle cx="312" cy="134" r="19" fill="#000"/><path d="M214,56 H308 Q318,56 318,66 V130 Q318,140 308,140 H214 Q204,140 204,130 V66 Q204,56 214,56 Z" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round"/></mask>
+          </defs>
+          <g class="art">
+            <g style="--o:0">
+              <path class="t" pathLength="1" d="M-2,172 A84,11 0 1 0 166,172 A84,11 0 1 0 -2,172"/>
+              <path class="s" pathLength="1" d="M22,172 A60,7.8 0 1 0 142,172 A60,7.8 0 1 0 22,172"/>
+              <path pathLength="1" d="M46,172 A36,4.7 0 1 0 118,172 A36,4.7 0 1 0 46,172"/>
+              <path class="sat" pathLength="1" d="M1,175.8 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0 M159.4,168.2 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M110.4,178.8 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0"/>
+              <path class="lv wave" d="M46,172 A36,4.7 0 1 0 118,172 A36,4.7 0 1 0 46,172"/>
+              <path class="lv orb" pathLength="1" d="M-2,172 A84,11 0 1 0 166,172 A84,11 0 1 0 -2,172"/>
+              <path class="lv orb o2" pathLength="1" d="M22,172 A60,7.8 0 1 0 142,172 A60,7.8 0 1 0 22,172"/>
+            </g>
+            <g class="lev">
+            <g style="--o:0" mask="url(#illC2)"><path class="s" pathLength="1" transform="translate(34 24)" d="M17,-9 H97 Q105,-9 105,-1 V107 Q105,115 97,115 H17 Q9,115 9,107 V-1 Q9,-9 17,-9 Z"/></g>
+            <g style="--o:1" mask="url(#illC1)"><g transform="translate(34 24)">
+              <path pathLength="1" d="M8,0 H78 L96,18 V116 Q96,124 88,124 H8 Q0,124 0,116 V8 Q0,0 8,0 Z"/>
+              <path pathLength="1" d="M78,0 V10 Q78,18 86,18 H96"/>
+            </g></g>
+            <g style="--o:2" transform="translate(34 24)">
+              <path class="s" pathLength="1" d="M14,22 H52"/>
+              <path class="s" pathLength="1" d="M14,36 H26"/><path class="s" pathLength="1" d="M34,36 H76"/>
+              <path class="s" pathLength="1" d="M14,50 H48"/><path class="s" pathLength="1" d="M54,50 H80"/>
+              <path class="s" pathLength="1" d="M14,78 H44"/><path class="s" pathLength="1" d="M50,78 H80"/>
+              <path class="s" pathLength="1" d="M14,92 H38"/><path class="s" pathLength="1" d="M44,92 H62"/>
+              <path class="s" pathLength="1" d="M14,106 H24"/><path class="s" pathLength="1" d="M32,106 H58"/>
+            </g>
+            <!-- the line with the error: thicker, white, on a plate; the document stands on pause -->
+            <g style="--o:3">
+              <path class="f hl" d="M47,81 H109 Q114,81 114,86 V90 Q114,95 109,95 H47 Q42,95 42,90 V86 Q42,81 47,81 Z"/>
+              <path class="k" pathLength="1" d="M48,88 H106"/>
+              <path pathLength="1" d="M119,88 A11,11 0 1 0 141,88 A11,11 0 1 0 119,88"/>
+              <path class="k" pathLength="1" d="M126.6,84 V92 M133.4,84 V92"/>
+            </g>
+            <g style="--o:4">
+              <path pathLength="1" d="M145,88 C170,88 176,100 196,100"/>
+              <path pathLength="1" d="M190.5,95 L196.5,100 L190.5,105"/>
+            </g>
+            <!-- the task: a card with a title, two points with checkboxes (the first is done, the second waits) and a due date
+                 with a clock at its foot, a second card behind it (the letter to the counterparty); the person who decides sits on
+                 its corner, as the lock sits on the corner of the sheet in the first drawing. TASK-FIX-V23 п. 2: a square and two
+                 long lines read as a bank card (a chip and a number) — points with checkboxes read as a to-do -->
+            <g style="--o:3" mask="url(#illC4)"><path class="s" pathLength="1" d="M222,48 H316 Q326,48 326,58 V122 Q326,132 316,132 H222 Q212,132 212,122 V58 Q212,48 222,48 Z"/></g>
+            <g style="--o:4" mask="url(#illC3)"><path pathLength="1" d="M214,56 H308 Q318,56 318,66 V130 Q318,140 308,140 H214 Q204,140 204,130 V66 Q204,56 214,56 Z"/></g>
+            <g style="--o:5">
+              <path pathLength="1" d="M216,69 H284"/>
+              <path pathLength="1" d="M218.5,80 H224.5 Q227,80 227,82.5 V88.5 Q227,91 224.5,91 H218.5 Q216,91 216,88.5 V82.5 Q216,80 218.5,80 Z"/>
+              <path pathLength="1" d="M218.6,85.6 L220.9,88 L224.6,83.2"/>
+              <path class="s" pathLength="1" d="M235,85.5 H294"/>
+              <path pathLength="1" d="M218.5,98 H224.5 Q227,98 227,100.5 V106.5 Q227,109 224.5,109 H218.5 Q216,109 216,106.5 V100.5 Q216,98 218.5,98 Z"/>
+              <path class="s" pathLength="1" d="M235,103.5 H282"/>
+              <path pathLength="1" d="M216,126 A5.5,5.5 0 1 0 227,126 A5.5,5.5 0 1 0 216,126 M221.5,122.8 V126 L223.8,127.6"/>
+              <path class="s" pathLength="1" d="M234,126 H258"/>
+              <path pathLength="1" d="M297,134 A15,15 0 1 0 327,134 A15,15 0 1 0 297,134"/>
+              <path class="t" pathLength="1" d="M295.5,124.5 A19,19 0 0 1 321.5,117.5"/>
+              <path pathLength="1" d="M307.8,129 A4.2,4.2 0 1 0 316.2,129 A4.2,4.2 0 1 0 307.8,129"/>
+              <path pathLength="1" d="M304,142 Q304.5,135.5 312,135.5 Q319.5,135.5 320,142"/>
+            </g>
+            <!-- v24: the pause breathes; a dot runs along the arrow to the task, the person answers when it comes and ticks the
+                 second point; the tick holds and is taken off for the next round -->
+            <g>
+              <path class="lv halo" d="M119,88 A11,11 0 1 0 141,88 A11,11 0 1 0 119,88"/>
+              <path class="lv dot" pathLength="1" d="M145,88 C170,88 176,100 196,100"/>
+              <path class="lv ring" d="M297,134 A15,15 0 1 0 327,134 A15,15 0 1 0 297,134"/>
+              <path class="lv tick" pathLength="1" d="M218.6,103.6 L220.9,106 L224.6,101.2"/>
+            </g>
+            <g style="--o:3">
+              <path class="t" pathLength="1" d="M168,40 V46 M165,43 H171"/>
+              <path class="s" pathLength="1" d="M182,150 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0"/>
+              <path class="t" pathLength="1" d="M330,28 V34 M327,31 H333"/>
+            </g>
+          </g>
+          </g>
+        </svg>
+        <p><span class="st-a">Документ с&nbsp;ошибкой ставится на&nbsp;паузу.</span> <span class="st-b">Менеджер получает задачу и&nbsp;готовый текст для контрагента&nbsp;— <b>финальное решение всегда за&nbsp;вами.</b></span></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ what it is connected to ============ -->
+  <section class="sx sx-src" id="sources" aria-labelledby="srcH">
+    <div class="src-panel">
+      <h2 class="sx-h rv" id="srcH">Работает внутри контура компании: видит только&nbsp;то, к&nbsp;чему подключён</h2>
+      <div class="belt rv" aria-label="Источники из пяти сценариев">
+        <ul class="belt-row" id="belt">
+          <li><i></i>1С:Управление торговлей</li><li><i></i>1С:Бухгалтерия</li><li><i></i>1С-ЭДО</li><li><i></i>Почта отдела продаж</li><li><i></i>ЕГРЮЛ</li><li><i></i>Реестр Росаккредитации</li><li><i></i>Регламент договорной работы</li><li><i></i>Инвойс и&nbsp;проект ДТ</li>
+        </ul>
+      </div>
+      <ul class="facts">
+        <li class="rv" style="--i:0"><b>1,2&nbsp;млн часов</b><span>ручного труда перевели на&nbsp;цифровых сотрудников в&nbsp;одном холдинге</span></li>
+        <!-- v24: the customer's words, 04.12 («про 20 сотрудников мало впечатляет») -->
+        <li class="rv" style="--i:1"><b>В&nbsp;3–4&nbsp;раза дешевле</b><span>содержания штатного специалиста на&nbsp;тех же задачах</span></li>
+        <li class="rv" style="--i:2"><b>Минцифры</b><span>ООО «Хайперпартнер»&nbsp;— аккредитованная ИТ-компания в&nbsp;реестре</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ the request: a PDF with growth points by a company INN. The form works without JavaScript too;
+       sections.js checks the INN, shows the badge, the remarks and the state after sending ============ -->
+  <section class="sx sx-lead" id="lead" aria-labelledby="leadH">
+    <div class="lq">
+      <div class="lq-copy">
+        <!-- v23: «вашей компании» is underlined by hand (the customer, 03.12: «небрежно/стильно подчеркнуть»): one brush stroke,
+             a filled shape that thickens in the middle, drawn in by a mask when the heading is seen. The two words never part -->
+        <h2 class="sx-h rv" id="leadH">Получите PDF с&nbsp;точками роста <span class="ul">вашей компании<svg viewBox="0 0 300 24" aria-hidden="true" focusable="false"><defs><mask id="ulM" maskUnits="userSpaceOnUse" x="-10" y="-10" width="320" height="44"><path class="ul-d" pathLength="1" d="M4,15.6 C60,11.6 120,10.6 180,11.6 C230,12.4 270,12.8 296,8.2" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/></mask></defs><path mask="url(#ulM)" d="M4,15 C60,9.6 120,8.2 180,9.4 C230,10.4 270,10.8 296,7.4 Q297.6,7.6 296.6,8.8 C271,12.8 231,14.4 181,14.2 C121,13.2 61,14.4 4.8,16.8 Q3,16.2 4,15 Z"/></svg></span></h2>
+        <p class="rv">Цифровые сотрудники соберут сведения из&nbsp;открытых источников&nbsp;— вакансии, отзывы, отчётность&nbsp;— и&nbsp;предложат пять идей автоматизации под ваши процессы.</p>
+      </div>
+
+      <!-- a sample sheet of the PDF: the five ideas are real lines (v15), not placeholder bars -->
+      <figure class="pdf rv" aria-label="Пример PDF: точки роста компании">
+        <div class="pdf-sheet">
+          <p class="pdf-k"><b>Точки роста</b><span>пример</span></p>
+          <p class="pdf-co">ООО «Пример»</p>
+          <dl>
+            <div><dt>Вакансии</dt><dd>Ищут операторов на&nbsp;ввод первичных документов</dd></div>
+            <div><dt>Отзывы</dt><dd>Клиенты пишут о&nbsp;путанице в&nbsp;заказах</dd></div>
+            <div><dt>Отчётность</dt><dd>Выручка растёт, численность прежняя</dd></div>
+          </dl>
+          <p class="pdf-h">Пять идей автоматизации</p>
+          <ul class="pdf-ideas">
+            <li>Первичные документы в&nbsp;1С без&nbsp;ручного ввода</li>
+            <li>Сверка счетов поставщиков с&nbsp;заказами</li>
+            <li>Акты сверки: расхождения сразу видны</li>
+            <li>Заказы из&nbsp;писем клиентов&nbsp;— в&nbsp;1С</li>
+            <li>Проверка договоров по&nbsp;регламенту</li>
+          </ul>
+        </div>
+      </figure>
+
+      <div class="lq-card rv" id="leadCard" data-state="ask">
+        <!-- action: an empty HP_CONFIG.leadEndpoint keeps the demo mode (see data.js); with JavaScript the form checks itself -->
+        <form class="lf" id="leadForm" method="post" action="javascript:void(0)" accept-charset="utf-8">
+          <div class="f">
+            <label for="inn">ИНН вашей компании</label>
+            <div class="inn-box"><input id="inn" name="inn" type="text" inputmode="numeric" autocomplete="off" required minlength="10" maxlength="12" pattern="[0-9]{10}|[0-9]{12}" title="ИНН компании — 10 цифр, ИП — 12" placeholder="10 цифр" enterkeyhint="next" aria-describedby="innE"><b class="inn-b" id="innB" aria-hidden="true"></b></div>
+            <p class="f-err" id="innE"></p>
+          </div>
+          <div class="f">
+            <label for="mail">Рабочая почта</label>
+            <input id="mail" name="email" type="email" required placeholder="name@company.ru" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-describedby="mailE">
+            <p class="f-err" id="mailE"></p>
+          </div>
+          <!-- v24, the customer's lawyers (11.12.2026): the word «Согласен» is the link to the text of the consent (its own page);
+               a second box — the consent to advertising, in their words; neither is ticked beforehand; the second cannot be
+               ticked without the first (disabled in the markup itself, sections.js opens and closes it) -->
+          <label class="chk" for="agree"><input type="checkbox" id="agree" name="consent" value="1" required autocomplete="off" aria-describedby="agreeE"><span><a data-consent href="consent.html" target="_blank" rel="noopener">Согласен</a> на&nbsp;обработку персональных данных</span></label>
+          <p class="f-err" id="agreeE"></p>
+          <label class="chk chk-2 off" for="agreeAds"><input type="checkbox" id="agreeAds" name="consent_ads" value="1" autocomplete="off" disabled><span>Согласен на&nbsp;отправку информации о&nbsp;продуктах ООО&nbsp;«Хайперпартнер» (рекламные предложения, маркетинговые акции)</span></label>
+          <button class="btn" type="submit"><span>Получить PDF по&nbsp;ИНН</span></button>
+          <p class="f-err" id="sendE" role="alert"></p>
+          <p class="safe">Без обязательств с&nbsp;вашей стороны и&nbsp;без спама с&nbsp;нашей</p>
+          <!-- the customer's /submit wants a name: without JavaScript it gets this line, with it — «ИНН <digits>» -->
+          <input type="hidden" name="name" value="Заявка по ИНН с демо-страницы">
+          <!-- a trap for bots: people never see it, /submit silently drops a request where it is filled -->
+          <div class="trap" aria-hidden="true"><label>Не заполняйте <input type="text" name="company_extra" tabindex="-1" autocomplete="off"></label></div>
+        </form>
+        <div class="sent" id="sent" role="status"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <img src="logo/hyperpartner-logo-on-dark.svg" alt="HyperPartner" width="2481" height="199" loading="lazy">
+    <p>HyperPartner&nbsp;— цифровые сотрудники для бизнеса. ООО «Хайперпартнер», аккредитованная ИТ-компания в&nbsp;реестре Минцифры России.</p>
+    <p class="foot-c"><a href="mailto:info@hyperpartner.ru">info@hyperpartner.ru</a><a href="tel:+79858239815">+7&nbsp;(985)&nbsp;823-98-15</a><a href="https://hyperpartner.ru/">hyperpartner.ru</a></p>
+    <p>ИНН 9714079940 · ОГРН 1257700373314 · <a data-pol href="https://hyperpartner.ru/docs/privacy-policy.pdf" target="_blank" rel="noopener">Политика обработки персональных данных</a></p>
+  </div>
+</footer>
+
+<div class="flies" id="flies" aria-hidden="true"></div>
+<script src="data.js?v=1211-v24e"></script>
+<script src="onec.js?v=1211-v24e"></script>
+<script src="forms.js?v=1211-v24e"></script>
+<script src="module.js?v=1211-v24e"></script>
+<script src="sections.js?v=1211-v24e"></script>
+</body>
+</html>
